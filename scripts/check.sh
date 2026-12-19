@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Grammar Alfred — multi-provider LLM grammar & orthography checker.
+# Grammar Fix — multi-provider LLM grammar & orthography checker.
 # Reads text from {query} (or clipboard fallback), asks the configured LLM to
 # return a corrected version (meaning preserved) plus a short change list and a
 # brief explanation, then emits Alfred Script Filter JSON.
@@ -26,7 +26,7 @@ set -euo pipefail
 # ── debug log setup ──────────────────────────────────────────────────────────
 # Defined FIRST so curl stderr capture in provider calls works. Files live in
 # Alfred's standard workflow data dir.
-log_dir="${alfred_workflow_data:-$HOME/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/com.estebanforge.alfred.grammar}"
+log_dir="${alfred_workflow_data:-$HOME/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/xyz.actitud.alfred.grammar-fix}"
 mkdir -p "$log_dir" 2>/dev/null || true
 log_file="$log_dir/debug.log"
 resp_file="$log_dir/last-response.json"

@@ -2,6 +2,13 @@
 
 Format follows Keep a Changelog; versioning follows SemVer. One version per `.alfredworkflow` release, matching the `version` key in `info.plist`, which is the single source read by `package.sh`.
 
+## [Unreleased]
+
+### Changed
+- Workflow renamed to `Grammar Fix`: display name, README title, and the embedded readme now carry the new brand.
+- Bundleid moved to `xyz.actitud.alfred.grammar-fix`. Alfred treats the next install as a new workflow: set PROVIDER/API_KEY again and delete the old `Grammar` entry; debug logs land in the new data folder.
+- Packaged artifact renamed to `grammar-fix.alfredworkflow` (was `grammar.alfredworkflow`). The `grammar` keyword is unchanged — Alfred keywords cannot contain spaces.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

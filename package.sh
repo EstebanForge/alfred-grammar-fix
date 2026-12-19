@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Grammar Alfred Workflow Packaging Script
+# Grammar Fix Workflow Packaging Script
 # Author: EstebanForge
 
 set -euo pipefail
@@ -11,11 +11,11 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-WORKFLOW_NAME="grammar"
+WORKFLOW_NAME="grammar-fix"
 AUTHOR="EstebanForge"
 OUTPUT_FILE="${WORKFLOW_NAME}.alfredworkflow"
 
-echo -e "${BLUE}📦 Grammar Alfred Workflow Packaging Script${NC}"
+echo -e "${BLUE}📦 Grammar Fix Workflow Packaging Script${NC}"
 echo -e "${BLUE}==========================================${NC}"
 echo
 

@@ -1,4 +1,4 @@
-# Grammar Alfred
+# Grammar Fix
 
 An [Alfred 5/6](https://www.alfredapp.com/) workflow that fixes your English grammar and orthography using an LLM — without changing meaning, tone, or language. Built for non-native speakers who write to native speakers all day and want the Gemini-tab round-trip gone.
 
@@ -24,7 +24,7 @@ All entry points share the same provider and model configuration.
 ## Setup
 
 1. Install [`jq`](https://stedolan.github.io/jq/) and `curl`: `brew install jq curl`
-2. Double-click `grammar.alfredworkflow` to install in Alfred.
+2. Double-click `grammar-fix.alfredworkflow` to install in Alfred.
 3. Open the workflow → **Configure Workflow…** and fill in:
 
 | Variable | Example | Notes |
@@ -69,7 +69,7 @@ Defaults are the cheapest viable 2026-current tier per provider (verified via [m
 ./package.sh
 ```
 
-Produces `grammar.alfredworkflow`. The script lints `check.sh`, validates `info.plist`, bundles the files, and runs a no-key smoke test.
+Produces `grammar-fix.alfredworkflow`. The script lints `check.sh`, validates `info.plist`, bundles the files, and runs a no-key smoke test.
 
 ## Structure
 

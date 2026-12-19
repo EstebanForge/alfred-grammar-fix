@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>bundleid</key>
-	<string>com.estebanforge.alfred.grammar</string>
+	<string>xyz.actitud.alfred.grammar-fix</string>
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
@@ -88,7 +88,7 @@
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
-	<string>Grammar</string>
+	<string>Grammar Fix</string>
 	<key>objects</key>
 	<array>
 		<dict>
@@ -309,7 +309,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 		</dict>
 	</array>
 	<key>readme</key>
-	<string># Grammar
+	<string># Grammar Fix
 
 LLM-powered grammar &amp; orthography checker for non-native English speakers. Fix text without changing its meaning, and learn why each change was made.
 

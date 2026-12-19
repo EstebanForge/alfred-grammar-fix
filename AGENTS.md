@@ -28,16 +28,16 @@ just ci                                        # 1. gate green on a clean tree
 # 2. update CHANGELOG.md for X.Y.Z
 # 3. bump the version key in info.plist (single source)
 git commit -m "chore(release): X.Y.Z"          # 4. changelog + version bump, one commit
-just package                                   # 5. rebuild grammar.alfredworkflow
-sha256sum grammar.alfredworkflow > checksums.txt
+just package                                   # 5. rebuild grammar-fix.alfredworkflow
+sha256sum grammar-fix.alfredworkflow > checksums.txt
 git tag -a X.Y.Z -m "X.Y.Z"                    # 6. tag after the release commit
 git push origin main --tags
-gh release create X.Y.Z grammar.alfredworkflow checksums.txt --generate-notes --title "X.Y.Z"
+gh release create X.Y.Z grammar-fix.alfredworkflow checksums.txt --generate-notes --title "X.Y.Z"
 ```
 
-- Prove the artifact before announcing: `./package.sh` prints `Version: X.Y.Z` (it reads the plist), and `unzip -p grammar.alfredworkflow info.plist | grep -A1 '<key>version</key>'` shows what is inside the zip.
-- Re-release at the same version is legitimate: move the tag, force-push it, re-upload with `gh release upload X.Y.Z grammar.alfredworkflow checksums.txt --clobber`. Never bump the plist to fake a re-release.
-- The artifact is gitignored: `grammar.alfredworkflow` never gets committed; it only travels inside the GitHub Release.
+- Prove the artifact before announcing: `./package.sh` prints `Version: X.Y.Z` (it reads the plist), and `unzip -p grammar-fix.alfredworkflow info.plist | grep -A1 '<key>version</key>'` shows what is inside the zip.
+- Re-release at the same version is legitimate: move the tag, force-push it, re-upload with `gh release upload X.Y.Z grammar-fix.alfredworkflow checksums.txt --clobber`. Never bump the plist to fake a re-release.
+- The artifact is gitignored: `grammar-fix.alfredworkflow` never gets committed; it only travels inside the GitHub Release.
 
 ## Architecture
 
@@ -50,11 +50,11 @@ scripts/check.sh    the entire logic, single file:
                     → provider call (3 wire formats: openai | anthropic | gemini; custom URL auto-detected from path)
                     → prompt (corrected text + change list + explanation in EXPLAIN_LANG)
                     → Alfred Script Filter JSON via jq
-package.sh          build: validates, zips info.plist + scripts/ (+ icon.png if present) → grammar.alfredworkflow
-grammar.alfredworkflow  build artifact; gitignored and untracked. Never commit it.
+package.sh          build: validates, zips info.plist + scripts/ (+ icon.png if present) → grammar-fix.alfredworkflow
+grammar-fix.alfredworkflow  build artifact; gitignored and untracked. Never commit it.
 ```
 
-- Debug artifacts land in `${alfred_workflow_data:-$HOME/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/com.estebanforge.alfred.grammar}`: `debug.log`, `last-response.json`, `curl-stderr.log`. Ask users to send these when triaging.
+- Debug artifacts land in `${alfred_workflow_data:-$HOME/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/xyz.actitud.alfred.grammar-fix}`: `debug.log`, `last-response.json`, `curl-stderr.log`. Ask users to send these when triaging.
 - Provider table exists in two places that must stay in sync: the case arms in `scripts/check.sh` and the table in `README.md`. Changing a default model or endpoint means editing both.
 
 ## Conventions & gotchas
@@ -65,6 +65,8 @@ grammar.alfredworkflow  build artifact; gitignored and untracked. Never commit i
 - Docs live in three places: `README.md`, the readme embedded in `info.plist`, and the Alfred UI notes. Keep user-facing changes in sync.
 - Script filter output must always be valid Alfred JSON: every failure path goes through `emit_error` (`valid: false`) and `exit 0` — never let an error print raw text into Alfred.
 - Key handling: `API_KEY` workflow variable first, then per-provider env vars (`GLM_ENVVARS` list in check.sh). `prefs.plist` (user values, incl. key) is gitignored; `API_KEY` is in `variablesdontexport` so Alfred never exports it.
+- The `grammar` keyword stays a single token by constraint: Alfred keywords cannot contain spaces, so the product is `Grammar Fix` but the command is `grammar`.
+- The bundleid is identity, not branding: Alfred keys prefs (API key), the data folder, and install matching on it. Changing it makes Alfred treat the next install as a new workflow (re-enter key, delete the old entry). Current: `xyz.actitud.alfred.grammar-fix`.
 - `check.sh` top-of-file comment block is the authoritative env-var reference; update it when variables change.
 - No CI workflows. `just ci` is the quality gate; releases are local builds per the Release cycle section. Users install by double-clicking the released `.alfredworkflow`.
 
