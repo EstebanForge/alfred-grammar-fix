@@ -2,12 +2,16 @@
 
 Format follows Keep a Changelog; versioning follows SemVer. One version per `.alfredworkflow` release, matching the `version` key in `info.plist`, which is the single source read by `package.sh`.
 
-## [Unreleased]
+## [1.2.0] - 2026-12-19
 
 ### Changed
+- Gemini default model is now `gemini-3.5-flash-lite` ($0.30/$2.50 per 1M tokens, same price tier as the previous `gemini-2.5-flash`); it is also the fallback default for custom Gemini URLs.
 - Workflow renamed to `Grammar Fix`: display name, README title, and the embedded readme now carry the new brand.
 - Bundleid moved to `xyz.actitud.alfred.grammar-fix`. Alfred treats the next install as a new workflow: set PROVIDER/API_KEY again and delete the old `Grammar` entry; debug logs land in the new data folder.
 - Packaged artifact renamed to `grammar-fix.alfredworkflow` (was `grammar.alfredworkflow`) and build output now lands in `dist/` (`dist/grammar-fix.alfredworkflow`, `dist/checksums.txt`). The `grammar` keyword is unchanged — Alfred keywords cannot contain spaces.
+
+### Fixed
+- API key handling: the script never read `API_KEY` from the environment (a corrupted placeholder string stood in its place), so every keyed provider sent invalid auth and only keyless Ollama worked. Keys now come from `API_KEY` or the provider's standard env var (`GEMINI_API_KEY`, `OPENAI_API_KEY`, ...).
 
 ## [1.1.0] - 2026-12-19
 

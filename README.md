@@ -32,7 +32,7 @@ All entry points share the same provider and model configuration.
 | `Provider` | `OpenAI` *(dropdown)* | Pick from the list. Select “Custom URL” to use your own endpoint. |
 | `Custom Endpoint` | `https://my-proxy.com/v1/chat/completions` | Only used when Provider = “Custom URL”. Format auto-detected from the path. |
 | `API Key` | `sk-…` / `sk-ant-…` / `AIza…` | Required for cloud providers. Not needed for `ollama` or a local custom URL. |
-| `Model` | `gemini-2.5-flash` | Leave blank for the provider's default (a cheap/fast current tier). |
+| `Model` | `gemini-3.5-flash-lite` | Leave blank for the provider's default (a cheap/fast current tier). |
 | `Explanation Language` | `Spanish` | Language of the explanation note. |
 
 > `prefs.plist` holds your personal values (including the API key) and is git-ignored. `API_KEY` is also in `variablesdontexport` so Alfred never exports it.
@@ -47,7 +47,7 @@ Defaults are the cheapest viable 2026-current tier per provider (verified via [m
 |---|---|---|---|
 | `openai` | openai | `gpt-4.1-mini` | `api.openai.com/v1/chat/completions` |
 | `anthropic` | anthropic | `claude-haiku-4-5` | `api.anthropic.com/v1/messages` |
-| `gemini` | gemini | `gemini-2.5-flash` | `…googleapis.com` (`:generateContent`) |
+| `gemini` | gemini | `gemini-3.5-flash-lite` | `…googleapis.com` (`:generateContent`) |
 | `grok` | openai | `grok-4.3` | `api.x.ai/v1/chat/completions` |
 | `deepseek` | openai | `deepseek-v4-flash` | `api.deepseek.com/chat/completions` |
 | `qwen` | openai | `qwen3.6-flash` | `dashscope.aliyuncs.com/compatible-mode/v1/…` |
@@ -61,7 +61,7 @@ Defaults are the cheapest viable 2026-current tier per provider (verified via [m
 
 **Custom endpoint:** choose “Custom URL” in the Provider dropdown and paste a full URL into `Custom Endpoint`. Format is auto-detected from the path (`/messages` → anthropic, `:generateContent` / `googleapis.com` → gemini, else openai). `localhost`/`127.0.0.1` skips the API-key check.
 
-**Cheapest tier notes:** for Gemini, `gemini-2.5-flash-lite` ($0.10/$0.40) is the floor; `gemini-2.5-flash` ($0.30/$2.50) is the default for better grammar nuance. `gemini-2.0-flash` is **shut down**. Z.ai's `glm-4.5-flash` is free.
+**Cheapest tier notes:** for Gemini, the default `gemini-3.5-flash-lite` costs $0.30/$2.50; `gemini-2.5-flash-lite` ($0.10/$0.40) is the cheaper floor if the lite nuance is good enough for you. `gemini-2.0-flash` is **shut down**. Z.ai's `glm-4.5-flash` is free.
 
 ## Build
 
