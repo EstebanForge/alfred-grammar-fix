@@ -74,7 +74,7 @@ Produces `grammar.alfredworkflow`. The script lints `check.sh`, validates `info.
 ## Structure
 
 ```
-grammar-alfred/
+alfred-grammar-fix/
 ├── info.plist          # workflow: keyword + hotkey → Script Filter → Copy to Clipboard
 ├── scripts/check.sh    # multi-provider LLM call → Alfred Script Filter JSON
 ├── package.sh          # build + smoke test
