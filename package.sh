@@ -13,7 +13,7 @@ NC='\033[0m'
 
 WORKFLOW_NAME="grammar-fix"
 AUTHOR="EstebanForge"
-OUTPUT_FILE="${WORKFLOW_NAME}.alfredworkflow"
+OUTPUT_FILE="dist/${WORKFLOW_NAME}.alfredworkflow"
 
 echo -e "${BLUE}📦 Grammar Fix Workflow Packaging Script${NC}"
 echo -e "${BLUE}==========================================${NC}"
@@ -87,6 +87,7 @@ else
 fi
 
 # Remove old package
+mkdir -p "$(dirname "$OUTPUT_FILE")"
 [[ -f "$OUTPUT_FILE" ]] && rm "$OUTPUT_FILE"
 
 # Bundle (icon.png optional)

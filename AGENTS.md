@@ -28,16 +28,16 @@ just ci                                        # 1. gate green on a clean tree
 # 2. update CHANGELOG.md for X.Y.Z
 # 3. bump the version key in info.plist (single source)
 git commit -m "chore(release): X.Y.Z"          # 4. changelog + version bump, one commit
-just package                                   # 5. rebuild grammar-fix.alfredworkflow
-sha256sum grammar-fix.alfredworkflow > checksums.txt
+just package                                   # 5. rebuild dist/grammar-fix.alfredworkflow
+sha256sum dist/grammar-fix.alfredworkflow > dist/checksums.txt
 git tag -a X.Y.Z -m "X.Y.Z"                    # 6. tag after the release commit
 git push origin main --tags
-gh release create X.Y.Z grammar-fix.alfredworkflow checksums.txt --generate-notes --title "X.Y.Z"
+gh release create X.Y.Z dist/grammar-fix.alfredworkflow dist/checksums.txt --generate-notes --title "X.Y.Z"
 ```
 
-- Prove the artifact before announcing: `./package.sh` prints `Version: X.Y.Z` (it reads the plist), and `unzip -p grammar-fix.alfredworkflow info.plist | grep -A1 '<key>version</key>'` shows what is inside the zip.
-- Re-release at the same version is legitimate: move the tag, force-push it, re-upload with `gh release upload X.Y.Z grammar-fix.alfredworkflow checksums.txt --clobber`. Never bump the plist to fake a re-release.
-- The artifact is gitignored: `grammar-fix.alfredworkflow` never gets committed; it only travels inside the GitHub Release.
+- Prove the artifact before announcing: `./package.sh` prints `Version: X.Y.Z` (it reads the plist), and `unzip -p dist/grammar-fix.alfredworkflow info.plist | grep -A1 '<key>version</key>'` shows what is inside the zip.
+- Re-release at the same version is legitimate: move the tag, force-push it, re-upload with `gh release upload X.Y.Z dist/grammar-fix.alfredworkflow dist/checksums.txt --clobber`. Never bump the plist to fake a re-release.
+- Build output is gitignored: `dist/` never gets committed; it only travels inside the GitHub Release.
 
 ## Architecture
 
@@ -50,8 +50,8 @@ scripts/check.sh    the entire logic, single file:
                     → provider call (3 wire formats: openai | anthropic | gemini; custom URL auto-detected from path)
                     → prompt (corrected text + change list + explanation in EXPLAIN_LANG)
                     → Alfred Script Filter JSON via jq
-package.sh          build: validates, zips info.plist + scripts/ (+ icon.png if present) → grammar-fix.alfredworkflow
-grammar-fix.alfredworkflow  build artifact; gitignored and untracked. Never commit it.
+package.sh          build: validates, zips info.plist + scripts/ (+ icon.png if present) → dist/grammar-fix.alfredworkflow
+dist/               build output: grammar-fix.alfredworkflow + checksums.txt at release time; gitignored, never committed
 ```
 
 - Debug artifacts land in `${alfred_workflow_data:-$HOME/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/xyz.actitud.alfred.grammar-fix}`: `debug.log`, `last-response.json`, `curl-stderr.log`. Ask users to send these when triaging.

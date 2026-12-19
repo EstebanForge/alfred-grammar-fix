@@ -69,7 +69,7 @@ Defaults are the cheapest viable 2026-current tier per provider (verified via [m
 ./package.sh
 ```
 
-Produces `grammar-fix.alfredworkflow`. The script lints `check.sh`, validates `info.plist`, bundles the files, and runs a no-key smoke test.
+Produces `dist/grammar-fix.alfredworkflow`. The script lints `check.sh`, validates `info.plist`, bundles the files, and runs a no-key smoke test.
 
 ## Structure
 
