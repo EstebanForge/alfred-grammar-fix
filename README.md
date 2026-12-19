@@ -31,7 +31,7 @@ All entry points share the same provider and model configuration.
 |---|---|---|
 | `Provider` | `OpenAI` *(dropdown)* | Pick from the list. Select “Custom URL” to use your own endpoint. |
 | `Custom Endpoint` | `https://my-proxy.com/v1/chat/completions` | Only used when Provider = “Custom URL”. Format auto-detected from the path. |
-| `API Key` | `sk-…` / `sk-ant-…` / `AIza…` | Required for cloud providers. Not needed for `ollama` or a local custom URL. |
+| `API Key` | `sk-…` / `sk-ant-…` / `AIza…` | Optional: leave empty to use the provider's standard env var (e.g. `GEMINI_API_KEY`, `OPENAI_API_KEY`). Not needed for `ollama` or a local custom URL. |
 | `Model` | `gemini-3.5-flash-lite` | Leave blank for the provider's default (a cheap/fast current tier). |
 | `Explanation Language` | `Spanish` | Language of the explanation note. |
 

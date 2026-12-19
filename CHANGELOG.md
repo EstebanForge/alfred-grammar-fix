@@ -2,6 +2,11 @@
 
 Format follows Keep a Changelog; versioning follows SemVer. One version per `.alfredworkflow` release, matching the `version` key in `info.plist`, which is the single source read by `package.sh`.
 
+## [Unreleased]
+
+### Changed
+- The `API Key` workflow config field is no longer required: leave it empty and the workflow falls back to the provider's standard environment variable (`GEMINI_API_KEY`, `OPENAI_API_KEY`, ...). The “No API key set” error now names the env vars it tried.
+
 ## [1.2.0] - 2026-12-19
 
 ### Changed

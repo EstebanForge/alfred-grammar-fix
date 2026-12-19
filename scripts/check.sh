@@ -186,7 +186,7 @@ if [[ -z "$api_key" && "$GLM_KEYLESS" -eq 0 && -n "$GLM_ENVVARS" ]]; then
 fi
 
 if [[ "$GLM_KEYLESS" -eq 0 && -z "$api_key" ]]; then
-    emit_error "⚠ No API key set" "Open the workflow config and set API_KEY for '$provider_input'"
+    emit_error "⚠ No API key set" "Set API_KEY in the workflow config, or export one of: $GLM_ENVVARS"
 fi
 if [[ -z "$model" ]]; then
     emit_error "⚠ No model set" "This provider needs MODEL in workflow config (e.g. grok-4-fast, openrouter/qwen-2.5)"
