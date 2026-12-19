@@ -100,7 +100,7 @@ resolve_provider() {
             GLM_FORMAT="anthropic"; GLM_MODEL="claude-haiku-4-5"; GLM_ENVVARS="ANTHROPIC_API_KEY" ;;
         gemini|google|"google gemini")
             GLM_ENDPOINT="https://generativelanguage.googleapis.com"
-            GLM_FORMAT="gemini"; GLM_MODEL="gemini-2.5-flash"; GLM_ENVVARS="GEMINI_API_KEY GOOGLE_API_KEY" ;;
+            GLM_FORMAT="gemini"; GLM_MODEL="gemini-3.5-flash-lite"; GLM_ENVVARS="GEMINI_API_KEY GOOGLE_API_KEY" ;;
         # ── OpenAI-compatible providers ──
         grok|xai|"xai grok")
             GLM_ENDPOINT="https://api.x.ai"
@@ -147,7 +147,7 @@ resolve_url() {
     [[ "$u" == *"localhost"* || "$u" == *"127.0.0.1"* ]] && GLM_KEYLESS=1
     # Format auto-detection from the URL path.
     if [[ "$u" == *"/interactions"* || "$u" == *"generativelanguage.googleapis.com"* ]]; then
-        GLM_FORMAT="gemini"; GLM_ENDPOINT="$u"; GLM_MODEL="gemini-2.5-flash"
+        GLM_FORMAT="gemini"; GLM_ENDPOINT="$u"; GLM_MODEL="gemini-3.5-flash-lite"
     elif [[ "$u" == *"/messages"* || "$u" == *"anthropic.com"* ]]; then
         GLM_FORMAT="anthropic"; GLM_ENDPOINT="$u"; GLM_MODEL="claude-haiku-4-5"
     else
