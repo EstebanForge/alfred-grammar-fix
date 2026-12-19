@@ -1,22 +1,24 @@
 # Grammar Alfred
 
-An [Alfred 5](https://www.alfredapp.com/) workflow that fixes your English grammar and orthography using an LLM — without changing meaning, tone, or language. Built for non-native speakers who write to native speakers all day and want the Gemini-tab round-trip gone.
+An [Alfred 5/6](https://www.alfredapp.com/) workflow that fixes your English grammar and orthography using an LLM — without changing meaning, tone, or language. Built for non-native speakers who write to native speakers all day and want the Gemini-tab round-trip gone.
 
-Copy text → hotkey → corrected version in your clipboard, with a short change list and an explanation in your own language so you learn the patterns.
+Copy text → hotkey → corrected version in your clipboard, or select text where you typed it → `⌥↵` → replaced in place. Every fix comes with a short change list and an explanation in your own language so you learn the patterns.
 
 ## Triggers
 
 | Trigger | How |
 |---|---|
 | **Hotkey** `⌃⌘G` (Control+Command+G) | Copy any text (`⌘C`), press the hotkey — your clipboard becomes the input. Re-record in Alfred if you prefer another combo. |
+| **Hotkey** `⌃⌥⌘G` (Control+Option+Command+G) | Select text in any app, press the hotkey — the selection becomes the input. |
 | **Keyword** `grammar <text>` | Type inline to compose-and-check without leaving Alfred. |
 
-Both share the same provider and model configuration.
+All entry points share the same provider and model configuration.
 
 ## Result
 
 - **`✏ corrected text`** — press `↵` to copy, then `⌘V` back into Slack/email/docs. Subtitle shows what changed.
   - `⌘↵` copies the explanation instead.
+  - `⌥↵` copies and auto-pastes, replacing the text you had selected in place. First use asks for Accessibility permission for Alfred (System Settings → Privacy & Security → Accessibility).
 - **`💡 explanation`** — press `⇧` (Shift) to open the full note (original, corrected, change list, rationale) in Quick Look.
 
 ## Setup

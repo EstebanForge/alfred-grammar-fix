@@ -387,7 +387,9 @@ jq -n \
             arg:$corrected,
             valid:true,
             text:{copy:$corrected, largetype:$corrected},
-            mods:{ cmd:{arg:$explanation, subtitle:"Copy explanation instead", valid:true} }
+            # alt omits arg: the item arg (corrected text) must reach the ⌥ connection.
+            mods:{ cmd:{arg:$explanation, subtitle:"Copy explanation instead", valid:true},
+                   alt:{subtitle:"Replace selected text in place", valid:true} }
         },
         {
             uid:"grammar-note",

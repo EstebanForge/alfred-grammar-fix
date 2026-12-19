@@ -14,7 +14,7 @@ NC='\033[0m'
 
 WORKFLOW_NAME="grammar"
 AUTHOR="EstebanForge"
-VERSION="1.0.0"
+VERSION="1.1.0"
 OUTPUT_FILE="${WORKFLOW_NAME}.alfredworkflow"
 
 echo -e "${BLUE}📦 Grammar Alfred Workflow Packaging Script${NC}"
@@ -65,8 +65,14 @@ if command -v plutil >/dev/null 2>&1; then
         exit 1
     fi
     echo -e "${GREEN}✅ info.plist valid${NC}"
+elif command -v python3 >/dev/null 2>&1; then
+    if ! python3 -c 'import plistlib; plistlib.load(open("info.plist", "rb"))' >/dev/null 2>&1; then
+        echo -e "${RED}❌ info.plist is invalid${NC}"
+        exit 1
+    fi
+    echo -e "${GREEN}✅ info.plist valid (plistlib)${NC}"
 else
-    echo -e "${YELLOW}ℹ️  Skipping plutil check (non-macOS)${NC}"
+    echo -e "${YELLOW}ℹ️  Skipping plist check (no plutil or python3)${NC}"
 fi
 
 # Remove old package
@@ -90,7 +96,7 @@ if [[ -f "$OUTPUT_FILE" ]]; then
     echo -e "${YELLOW}📋 Installation:${NC}"
     echo -e "  1. Double-click ${OUTPUT_FILE} to install in Alfred"
     echo -e "  2. Open the workflow → Configure Workflow… → set PROVIDER + API_KEY"
-    echo -e "  3. Use \`grammar <text>\` or copy text and press ⌃⌥G"
+    echo -e "  3. Use \`grammar <text>\`, copy text and press ⌃⌘G, or select text and press ⌃⌥⌘G (⌥↵ replaces it in place)"
 else
     echo -e "${RED}❌ Failed to create package${NC}"
     exit 1
