@@ -2,7 +2,6 @@
 #
 # Grammar Alfred Workflow Packaging Script
 # Author: EstebanForge
-# Version: 1.0.0
 
 set -euo pipefail
 
@@ -14,7 +13,6 @@ NC='\033[0m'
 
 WORKFLOW_NAME="grammar"
 AUTHOR="EstebanForge"
-VERSION="1.1.0"
 OUTPUT_FILE="${WORKFLOW_NAME}.alfredworkflow"
 
 echo -e "${BLUE}📦 Grammar Alfred Workflow Packaging Script${NC}"
@@ -39,6 +37,19 @@ if [[ ${#missing_files[@]} -gt 0 ]]; then
     exit 1
 fi
 echo -e "${GREEN}✅ All required files found${NC}"
+
+# Version: info.plist is the single source; do not re-add a pinned VERSION here.
+echo -e "${YELLOW}🔢 Reading workflow version...${NC}"
+if command -v plutil >/dev/null 2>&1; then
+    VERSION=$(plutil -extract version raw info.plist)
+else
+    VERSION=$(python3 -c 'import plistlib; print(plistlib.load(open("info.plist", "rb"))["version"])')
+fi
+if [[ -z "$VERSION" ]]; then
+    echo -e "${RED}❌ Cannot read version from info.plist${NC}"
+    exit 1
+fi
+echo -e "${GREEN}✅ Version: $VERSION${NC}"
 
 # Executable bit
 echo -e "${YELLOW}🔧 Checking script permissions...${NC}"
