@@ -174,6 +174,17 @@ format="$GLM_FORMAT"
 endpoint="$GLM_ENDPOINT"
 [[ -z "$model" ]] && model="$GLM_MODEL"
 
+# No API_KEY? Fall back to the provider's standard env vars (GLM_ENVVARS).
+if [[ -z "$api_key" && "$GLM_KEYLESS" -eq 0 && -n "$GLM_ENVVARS" ]]; then
+    for var in $GLM_ENVVARS; do
+        candidate="${!var:-}"
+        if [[ -n "$candidate" ]]; then
+            api_key="$candidate"
+            break
+        fi
+    done
+fi
+
 if [[ "$GLM_KEYLESS" -eq 0 && -z "$api_key" ]]; then
     emit_error "⚠ No API key set" "Open the workflow config and set API_KEY for '$provider_input'"
 fi
